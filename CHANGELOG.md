@@ -1,5 +1,12 @@
 # Riwayat perubahan
 
+## 0.4.0
+- Skill `review` dan subagent `code-reviewer`: perubahan kode ditinjau agen baru yang hanya menerima tujuan dan diff. Satu putaran untuk bobot `ringkas`, maksimal tiga untuk yang lain.
+- Keputusan yang sulit dibatalkan ditanyakan dari dampaknya, maksimal tiga per task, dan dicatat di pesan commit beserta siapa yang memilih.
+- Skill `paham`: penjelasan sederhana dan dua pertanyaan, dengan mode serah terima dan sidang.
+- Script `check-ui`, panduan teks layar, dan daftar tampilan generik. Field baru `sapaan` di `state.md`.
+- Proyek lama: jalankan `init-project.mjs --upgrade`.
+
 ## 0.3.0
 - Profil `produk`, `freelance`, `korporat`, dan `akademik`, ditambah bobot `ringkas`, `standar`, dan `lengkap`.
 - Kustomisasi di `.project/custom/` dan `~/.kickoff/` yang tidak hilang saat plugin diperbarui.

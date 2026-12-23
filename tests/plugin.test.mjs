@@ -111,6 +111,36 @@ test("guard-commit: menahan rahasia hanya di proyek kickoff", () => {
   assert.notEqual(p.commitHook("git commit -m x").stdout, "");
 });
 
+test("check-ui: menemukan petunjuk, sapaan mengikuti proyek, kode biasa lolos", () => {
+  const p = project();
+  p.run("init-project.mjs");
+  const sapaan = (v) => p.put(".project/state.md", readFileSync(join(p.root, ".project/state.md"), "utf8").replace(/^sapaan:.*$/m, `sapaan: ${v} # x`));
+  p.put("src/a.tsx", '<button className="rounded-3xl bg-gradient-to-r from-purple-500 transition-all">\n  Data Anda telah berhasil disimpan\n</button>\n');
+  let r = p.run("check-ui.mjs", ["src"]);
+  assert.equal(r.status, 0, r.stderr);
+  for (const rule of ["gradien", "ungu-bawaan", "sudut-besar", "transition-all", "berhasil-ganda"]) assert.match(r.stdout, new RegExp(`\\[${rule}\\]`));
+  assert.match(r.stdout, /src\/a\.tsx:2/); assert.doesNotMatch(r.stdout, /\[sapaan\]/);
+  assert.equal(p.run("check-ui.mjs", ["src", "--strict"]).status, 1);
+  p.put("src/c.ts", 'export const a = "Pesanan kamu siap", b = "Alamat kamu salah";\n');
+  assert.match(p.run("check-ui.mjs", ["src"]).stdout, /\[sapaan\] 1 temuan\. Sapaan tercampur \("Anda" 1, "kamu" 2\)/);
+  p.put("src/c.ts", "");
+  sapaan("kamu"); assert.match(p.run("check-ui.mjs", ["src"]).stdout, /\[sapaan\]/);
+  sapaan("Anda"); p.put("src/b.ts", 'export const m = "Silakan masuk ke akun Anda";\n');
+  assert.doesNotMatch(p.run("check-ui.mjs", ["src"]).stdout, /\[(sapaan|permintaan-kaku)\]/);
+  p.put("src/b.ts", 'export const m = "Masuk ke akun kamu";\n');
+  assert.match(p.run("check-ui.mjs", ["src"]).stdout, /\[sapaan\] 1 /);
+  p.put(".project/custom/ui-allow.txt", "gradien # warna merek\n");
+  assert.doesNotMatch(p.run("check-ui.mjs", ["src"]).stdout, /\[gradien\]/);
+  p.put("ok/a.tsx", 'import x from "./berhasil-dikirim";\nconst ok = await confirm({ id });\n// Terjadi kesalahan\nexport default () => <p className="text-sm uppercase">Tersimpan</p>;\n');
+  assert.match(p.run("check-ui.mjs", ["ok", "--strict"]).stdout, /1 file diperiksa, 0 petunjuk/);
+  p.put("mix/a.tsx", "<p>Terjadi kesalahan: {error}</p>\n<p>\n  Data {nama} berhasil disimpan\n</p>\n");
+  p.put("mix/a.css", "* { transition: all .2s }\n * komentar transition: all\n");
+  const mix = p.run("check-ui.mjs", ["mix"]).stdout;
+  assert.match(mix, /\[error-kosong\] 1 /); assert.match(mix, /\[berhasil-ganda\] 1 /); assert.match(mix, /\[transition-all\] 1 /);
+  assert.equal(p.run("check-ui.mjs", ["tidak-ada"]).status, 2);
+  assert.equal(p.run("check-ui.mjs", ["--apa"]).status, 2);
+});
+
 test("check-env tidak menjalankan program dari folder proyek", { skip: process.platform !== "win32" }, () => {
   const p = project();
   for (const f of ["node.bat", "java.bat"]) p.put(f, "@echo TERBAJAK");

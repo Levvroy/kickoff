@@ -35,4 +35,5 @@ Ambil template dengan `node "${CLAUDE_PLUGIN_ROOT}/scripts/config.mjs" path temp
 ## Penerimaan dan serah terima
 - Kriteria penerimaan berasal dari acceptance criteria di PRD, bukan ditulis ulang supaya lolos. Setiap baris punya bukti atau ditandai belum terpenuhi.
 - Serah terima diuji: ikuti README dari folder bersih. Akses diserahkan lewat pengelola password atau undangan akun, bukan ditulis di dokumen.
+- Tawarkan `/kickoff:paham serah-terima` supaya user siap menjawab pertanyaan klien.
 - Ingatkan user mencabut akses miliknya sendiri dan menghapus data klien sesuai kesepakatan.

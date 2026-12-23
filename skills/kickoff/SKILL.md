@@ -59,8 +59,8 @@ Selain tabel ini, ikuti dokumen dan gate dari profil aktif.
 | 5b Desain UI | `figma-design` | sesuai `ui_source` | sama |
 | 5c Desain rinci | `docs-rpl` | 07/08-DPPL | tasks.md |
 | 6 CLAUDE.md | `claude-md` | CLAUDE.md + .claude/rules | sama |
-| 7 Implementasi | `implement`, `ui-review` | src/, 09-Implementasi | kode + tasks.md tercentang |
-| 8 Verifikasi & rilis | `gate`, `trace`, `security`, `ui-review`, `release`, `client` | traceability, profiling, artefak rilis | review akhir, artefak rilis, penerimaan dan serah terima |
+| 7 Implementasi | `implement`, `review`, `ui-review` | src/, 09-Implementasi | kode + tasks.md tercentang |
+| 8 Verifikasi & rilis | `gate`, `trace`, `security`, `ui-review`, `release`, `client`, `paham` | traceability, profiling, artefak rilis | review akhir, artefak rilis, penerimaan dan serah terima |
 | 9 Pemeliharaan | `maintain`, `learn` | jika diperlukan | bug, dependensi, insiden, retrospektif |
 
 Fase boleh dilewati jika klien memintanya secara eksplisit, atau tidak berlaku (misalnya 5b saat `ui_source: tanpa UI`). Catat alasannya di riwayat fase.
@@ -88,6 +88,7 @@ Jika klien meminta lanjut di sesi yang sama, ingatkan sekali bahwa konteks yang 
 - `architect`: menyusun draf arsitektur, kelas desain, dan diagram dari dokumen yang sudah disetujui.
 - `designer`: mengeksekusi desain di Figma lewat figma-console.
 - `reviewer`: read-only, cek konsistensi ID, traceability, klaim tanpa sumber.
+- `code-reviewer`: meninjau perubahan kode tanpa riwayat percakapan, dipanggil lewat `review`.
 - `ui-judge`: menilai screenshot tanpa melihat kode, dipanggil lewat `ui-review`.
 
 Delegasikan pekerjaan berat yang tidak butuh tanya-jawab ke subagent. Hasil subagent tetap harus kamu periksa dan presentasikan ke klien untuk persetujuan.

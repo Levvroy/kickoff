@@ -25,6 +25,7 @@ const FIELDS = [
   ["current_task", "-", ""],
   ["next_step", "Jalankan wawancara awal (Fase 0)", ""],
   ["ui_source", "-", "figma | kode | desain klien | tanpa UI"],
+  ["sapaan", "-", "kamu | Anda | netral (teks layar berbahasa Indonesia)"],
   ["figma_file", "-", ""],
   ["updated", today, ""],
 ];

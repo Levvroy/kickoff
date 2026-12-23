@@ -45,6 +45,7 @@ Elisitasi selesai jika **semua** terpenuhi:
 - Setiap KF Must punya kalimat EARS yang bisa diuji.
 - Setiap kebutuhan (R-xx) terpetakan ke minimal satu KF/KNF.
 - Tidak ada `TBD` atau ASM-xx berstatus open pada item Must.
+- Aplikasi dengan layar berbahasa Indonesia: `sapaan` (`kamu`, `Anda`, atau `netral`) terisi di `state.md`.
 - Dua putaran tanya terakhir tidak memunculkan kebutuhan baru.
 - Klien menyetujui **read-back**: ringkasan aktor, kebutuhan Must/Should, NFR, dan batasan, dalam bahasa klien.
 

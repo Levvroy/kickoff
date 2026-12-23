@@ -30,6 +30,9 @@ Profil: {{profil}}. Alur dokumen: {{rpl|industry}}. Bahasa dokumen: {{BAHASA}}. 
 - Satu sesi = satu task. Mulai sesi dengan membaca `.project/state.md` dan `.project/handoff.md`, akhiri dengan `/kickoff:handoff`, lalu buka sesi baru.
 - Jangan menulis versi library, perintah instalasi, atau nama API dari ingatan. Verifikasi dulu (Context7/dokumentasi resmi) dan catat di `.project/sources.md`.
 - Jika ragu tentang kebutuhan, tanya user. Jangan menambah fitur di luar requirement.
+- Keputusan yang sulit dibatalkan (data, library utama, layanan luar, hak akses, perilaku yang dilihat pengguna) ditanyakan dulu, maksimal tiga per task. Yang diambil agen dilaporkan. Semuanya dicatat di blok `Keputusan:` pada pesan commit.
+- Perubahan kode ditinjau `/kickoff:review` sebelum commit.
+- Teks layar: sapaan {{kamu|Anda|netral}}, pendek, tanpa basa-basi. <!-- hapus jika tanpa UI -->
 - Kebijakan alat AI: {{ai_policy}} <!-- hapus jika tidak ada -->
 - Koreksi yang berulang dijadikan test, lint, atau rule lewat `/kickoff:learn`.
 - Rahasia hanya di `.env` (diabaikan git). Contoh variabel di `.env.example`.

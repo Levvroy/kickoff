@@ -12,6 +12,8 @@ Bayangkan pengguna yang disebut di tugas, lelah dan terburu-buru. Untuk setiap l
 2. Coba selesaikan tugas dari gambar saja. Sebutkan titik yang membuat ragu.
 3. Catat masalah yang benar-benar terlihat: terpotong, tidak rata, bertumpuk, kontras rendah, informasi berulang, istilah membingungkan.
 
+4. Cocokkan dengan daftar "Gagal langsung" dari brief jika ada. Sebutkan butir yang terlihat di gambar.
+
 Aturan:
 - Setiap masalah menyebut file gambar, lokasi di layar, dampaknya, dan satu perbaikan.
 - Hal yang tidak bisa dinilai dari gambar diam (animasi, kecepatan, screen reader) ditulis "tidak bisa dinilai".

@@ -15,7 +15,7 @@
 ## Tata letak
 - Perataan, jarak, dan ukuran teks konsisten dan memakai token. Tidak ada yang terpotong atau bertumpuk.
 - Warna punya satu arti di semua layar.
-- Hindari ciri template: kartu di dalam kartu, gradien dan glow tanpa alasan, ikon hias di setiap judul, badge di mana-mana, tiga kolom fitur yang isinya mirip.
+- Tidak ada ciri di daftar "Gagal langsung" (`references/generic-look.md`).
 
 ## Aksesibilitas
 Acuan [WCAG 2.2](https://www.w3.org/TR/WCAG22/) level AA, urut dari yang paling menghambat:
@@ -32,6 +32,6 @@ Acuan [WCAG 2.2](https://www.w3.org/TR/WCAG22/) level AA, urut dari yang paling 
 
 ## Teks layar
 - Istilahnya sama dengan `docs/glossary.md`. Satu hal punya satu nama di semua layar.
-- Tombol: kata kerja dan objeknya ("Simpan alamat"). Error: masalahnya, lalu satu perbaikan.
+- Sapaan sesuai `sapaan` di `state.md`. Tombol, error, dan status mengikuti `references/copywriting.md`.
 - Hapus kalimat yang hanya mengulang judul atau menjelaskan cara kerja sistem.
 - Angka, tanggal, dan syarat tidak disederhanakan sampai menjadi salah.

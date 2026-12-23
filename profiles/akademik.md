@@ -21,4 +21,5 @@ Alur `rpl`: template IF2150 di skill `docs-rpl`. Tambahkan `docs/AI-Usage.md` ji
 | --- | --- |
 | 0 | Identitas kelompok dan konvensi ID aktivitas/aktor sudah diputuskan. |
 | 7, 8 | `docs/AI-Usage.md` sesuai pemakaian sebenarnya. |
+| 8 | Setiap anggota ditawari `/kickoff:paham sidang`. |
 | 8 | Aplikasi bisa dijalankan dari nol mengikuti README tanpa akun pribadi anggota. |

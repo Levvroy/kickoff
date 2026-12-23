@@ -2,7 +2,7 @@
 
 Plugin Claude Code untuk memulai proyek perangkat lunak (web, aplikasi Android `.apk`, aplikasi Windows `.exe`, API, dan lainnya) dengan urutan kerja yang biasa dipakai engineer: wawancara kebutuhan, riset teknologi, dokumentasi, desain antarmuka di Figma, penyusunan `CLAUDE.md`, implementasi per task, rilis, serah terima, dan pemeliharaan. Bisa dipakai untuk produk sendiri, freelance, korporat, dan tugas kuliah.
 
-Versi 0.3.0 ([riwayat perubahan](CHANGELOG.md)). Lisensi MIT.
+Versi 0.4.0 ([riwayat perubahan](CHANGELOG.md)). Lisensi MIT.
 
 ## Latar belakang
 
@@ -65,10 +65,13 @@ Di Fase 0 klien memilih satu atau beberapa target (`web`, `android`, `windows`, 
 
 Untuk memeriksa toolchain, jalankan `node scripts/check-env.mjs android windows` dari folder plugin. Script ini tidak memasang apa pun.
 
-## Keamanan, UI, dan proyek yang sudah berjalan
+## Review, keamanan, UI, dan proyek yang sudah berjalan
 
+- **Review kode.** `/kickoff:review` memanggil agen baru yang hanya menerima tujuan dan diff, bukan alasan penulisnya. Bobot `ringkas` satu putaran, yang lain maksimal tiga. Temuan diperiksa ke kode sebelum diperbaiki, dan boleh ditolak dengan bukti.
+- **Keputusan besar.** Pilihan yang sulit dibatalkan, seperti tempat menyimpan data atau layanan berbayar, ditanyakan dari dampaknya. Pesan commit mencatat pilihan, biaya, dan siapa yang memilih.
+- **Paham hasilnya.** `/kickoff:paham` menjelaskan yang sudah dibuat, lalu mengajukan dua pertanyaan. Ada mode untuk serah terima ke klien dan sidang.
 - **Keamanan.** `/kickoff:security` menulis model ancaman dan inventaris data di fase arsitektur, lalu memeriksa buktinya sebelum rilis. `check-secrets.mjs` mencari kunci dan data pribadi. Hook menahan `git commit` di proyek kickoff jika ada rahasia yang ikut. Hook ini jaring pengaman: commit dari luar Claude Code tidak diperiksa.
-- **UI.** `/kickoff:ui-review` menilai screenshot aplikasi yang berjalan di kondisi normal, kosong, gagal, dan offline. Penilaian agen hanya masukan, keputusan ada di pengguna atau klien.
+- **UI.** `/kickoff:ui-review` menilai screenshot aplikasi yang berjalan di kondisi normal, kosong, gagal, dan offline. Penilaian agen hanya masukan, keputusan ada di pengguna atau klien. `check-ui.mjs` mencari teks kaku dan pola tampilan generik di kode. Sapaan (`kamu`, `Anda`, atau `netral`) diatur per proyek lewat field `sapaan` di `state.md`.
 - **Codebase yang sudah ada.** `/kickoff:adopt` memetakan kode, menjalankan build dan test apa adanya, lalu mencatat kondisi awal sebelum ada perubahan.
 - **Setelah rilis.** `/kickoff:maintain` menangani bug dengan test yang gagal lebih dulu, pembaruan dependensi, dan insiden.
 
@@ -168,6 +171,8 @@ Di sesi berikutnya, status proyek muncul otomatis. Untuk melanjutkan:
 | `/kickoff:learn` | Mengubah koreksi menjadi test, lint, atau aturan tetap. |
 | `/kickoff:claude-md` | Membuat atau memperbarui `CLAUDE.md` dan `.claude/rules/`. |
 | `/kickoff:implement [T-xx \| UCxx]` | Mengerjakan satu task. |
+| `/kickoff:review [pembanding]` | Meninjau perubahan kode dengan agen baru. |
+| `/kickoff:paham [bagian \| serah-terima \| sidang]` | Menjelaskan hasil dan mengecek pemahaman. Tidak mengubah kode. |
 | `/kickoff:release [android \| windows \| web] [uji \| rilis]` | Mem-build, mengemas, dan memeriksa APK, EXE, atau installer. |
 | `/kickoff:gate` | Memeriksa kriteria fase. Fase 0, 6, dan 7 diperiksa langsung, fase lain melalui subagent reviewer. |
 | `/kickoff:trace` | Menyusun ulang matriks traceability. |
@@ -186,7 +191,7 @@ Semua skill dari plugin memakai namespace `kickoff:`. Hanya `kickoff:kickoff` ya
 | 4 Analisis | Use Case, Class Diagram, SKPL | Tech plan, skenario | Setiap KF tercakup use case, `check-ids` tanpa error |
 | 5 Desain | APL, keamanan, UI, DPPL | Tech plan, keamanan, UI, tasks | Setiap skenario punya sequence diagram, desain disetujui klien |
 | 6 CLAUDE.md | Ya | Ya | Maksimal 200 baris, semua perintah sudah diuji |
-| 7 Implementasi | `src/` dan laporan Tugas 9 | Kode dan tasks | Test lulus, trace tag ada |
+| 7 Implementasi | `src/` dan laporan Tugas 9 | Kode dan tasks | Test lulus, review kode selesai, trace tag ada |
 | 8 Verifikasi dan rilis | Traceability B.5, profiling | Review akhir | Semua use case Must terimplementasi atau tercatat alasannya, artefak aplikasi sudah diuji |
 
 ## File yang dibuat di proyek
@@ -228,10 +233,12 @@ skills/
   docs-industry/      template PRD, ADR, tech plan, tasks
   figma-design/       preflight, FigJam, token, komponen, parity
   claude-md/          template CLAUDE.md dan rules
-  implement/
+  implement/          satu task, aturan keputusan sulit dibatalkan
+  review/             review kode oleh agen baru
+  paham/              penjelasan dan cek pemahaman
   release/            build dan rilis Android dan Windows
   security/           ancaman, privasi, template kebijakan
-  ui-review/          checklist UI dan aksesibilitas
+  ui-review/          checklist UI, aksesibilitas, teks layar, tampilan generik
   client/             template dokumen klien
   adopt/              masuk ke codebase yang sudah ada
   maintain/           bug, dependensi, insiden
@@ -244,10 +251,11 @@ agents/
   architect.md        draf arsitektur dan kelas desain (opus)
   designer.md         eksekusi di Figma lewat figma-console (sonnet)
   reviewer.md         pemeriksa read-only untuk gate (sonnet)
+  code-reviewer.md    peninjau kode tanpa riwayat percakapan (opus)
   ui-judge.md         penilai screenshot independen (sonnet)
 hooks/hooks.json      SessionStart (ringkasan status), PreToolUse (penjaga git commit)
 scripts/              state-summary, init-project, check-ids, trace-matrix, check-env,
-                      check-secrets, guard-commit, config
+                      check-secrets, check-ui, guard-commit, config
 tests/                test script dan rujukan antarfile
 evals/                uji perilaku skill dengan model
 ```
@@ -267,6 +275,7 @@ Kustomisasi disimpan di luar plugin, jadi tidak hilang saat plugin diperbarui. F
 | `question-banks/<tipe>.md` | Bank pertanyaan untuk tipe proyek lain |
 | `templates/<nama>.md` | Pengganti template dokumen |
 | `release/<target>.md` | Panduan rilis untuk target lain, misalnya iOS |
+| `ui-allow.txt` | Aturan `check-ui` yang dikecualikan, satu nama per baris (hanya di `.project/custom/`) |
 | `rules.md` | Kebiasaan kerja, ditampilkan di awal sesi (hanya di `~/.kickoff/`) |
 
 Buat kerangkanya dari folder plugin, lalu lihat yang aktif:
@@ -289,7 +298,7 @@ extends: korporat
 
 `/kickoff:learn` membantu mengisi aturan dari koreksi Anda. Jangan menyimpan nama, data, atau kode klien di `~/.kickoff/`, karena folder itu terbawa ke proyek klien lain.
 
-Proyek dari versi sebelum 0.3.0 dilengkapi dengan `init-project.mjs --upgrade`. Isi state yang lama tidak diubah.
+Proyek dari versi sebelum 0.4.0 dilengkapi dengan `init-project.mjs --upgrade`. Isi state yang lama tidak diubah.
 
 Template IF2150 di `skills/docs-rpl/assets/templates/` diikuti apa adanya. Kalau asisten merilis versi baru, taruh penggantinya di `.project/custom/templates/` dengan nama file yang sama. Pola ID diatur di `skills/docs-rpl/references/id-scheme.md` dan regex `PATTERN` di `scripts/check-ids.mjs`. Template asli memakai `A01` untuk aktivitas sekaligus aktor, jadi agent akan menanyakan konvensinya. Model setiap subagent diatur lewat field `model` di `agents/*.md`.
 
@@ -330,6 +339,7 @@ Beberapa ide alur diadaptasi dari proyek lain:
 
 - [Superpowers](https://github.com/obra/superpowers): satu pertanyaan per giliran dan gate sebelum menulis kode
 - [GitHub Spec Kit](https://github.com/github/spec-kit): constitution, clarify, dan analyze lintas artefak
+- [pabs-stack](https://github.com/pablonification/pabs-stack) dan [tstack](https://github.com/t3dotgg/tstack): review berulang oleh agen baru, keputusan yang sulit dibatalkan, pemahaman pemilik, dan UI yang tidak generik ([lisensi](THIRD_PARTY_NOTICES.md))
 - [Kiro](https://kiro.dev): requirement EARS dan task yang merujuk ID requirement
 - [BMAD Method](https://github.com/bmad-code-org/BMAD-METHOD): pemecahan dokumen per story dan sesi baru per task
 
