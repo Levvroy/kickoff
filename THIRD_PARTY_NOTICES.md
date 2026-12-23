@@ -1,8 +1,3 @@
-# Lisensi pihak ketiga
-
-## pabs-stack dan tstack
-Alur review berulang, keputusan yang sulit dibatalkan, skill `paham`, panduan teks layar, daftar tampilan generik, dan ide aturan di `scripts/check-ui.mjs` diadaptasi dari [pabs-stack](https://github.com/pablonification/pabs-stack), turunan dari [tstack](https://github.com/t3dotgg/tstack).
-
 ```text
 MIT License
 
