@@ -12,7 +12,7 @@ argument-hint: "[android | windows | web] [uji | rilis]"
    - `android`: `references/android.md`
    - `windows`: `references/windows.md`
    - `web`: ikuti dokumentasi resmi hosting yang dipilih di ADR. Lanjutkan ke "Pemeriksaan".
-   - `ios`, `macos`, `linux`: belum ada panduan bawaan. Riset dulu lewat skill `research`.
+   - `ios`, `macos`, `linux`: belum ada panduan bawaan. Cek dulu panduan buatan user dengan `config.mjs path release/<target>`. Jika tidak ada, riset lewat skill `research`, lalu tawarkan menyimpan hasil yang terbukti ke `~/.kickoff/release/<target>.md`.
 3. Jalankan `node "${CLAUDE_PLUGIN_ROOT}/scripts/check-env.mjs" <target>` untuk melihat toolchain yang belum terpasang. Jika ada yang kurang, sampaikan apa yang perlu dipasang. Jangan memasang SDK tanpa izin user.
 
 ## Dua jenis build
@@ -30,6 +30,7 @@ Buat build `uji` yang bisa dipasang **di task implementasi pertama**, walaupun i
 
 ## Pemeriksaan
 Build yang berhasil belum berarti aplikasinya jalan. Periksa artefaknya, bukan hasil `dev`:
+0. `check-secrets.mjs` tanpa `[RAHASIA]`, dan mode demo tidak aktif di build rilis.
 1. File ada, ukurannya wajar, dan versinya benar.
 2. Tanda tangan valid (khusus `rilis`).
 3. Terpasang dan terbuka di perangkat, emulator, atau mesin **tanpa toolchain development**. Jika lingkungan itu tidak tersedia, tulis bahwa langkah ini belum diuji.

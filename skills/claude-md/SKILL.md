@@ -14,6 +14,9 @@ description: Membuat atau memperbarui CLAUDE.md dan .claude/rules/ untuk proyek 
 - Detail per area dipindah ke `.claude/rules/*.md` dengan frontmatter `paths:` supaya hanya dimuat saat file terkait disentuh.
 - CLAUDE.md bukan alat pemaksa. Untuk larangan keras (misalnya commit ke `main`), sarankan hook atau permission ke klien.
 
+- Jika repo sudah punya aturan sendiri, tambahkan yang kurang. Jangan mengganti konvensi mereka dengan default kickoff.
+- Aturan proyek mengalahkan skill umum yang terpasang. Tulis pengecualiannya jika ada yang bertentangan.
+
 ## Langkah
 1. Baca `state.md`, ADR stack, tech-plan/APL+DPPL (bagian struktur), dan struktur folder aktual.
 2. Isi `assets/CLAUDE.md.tmpl`. Hapus bagian yang tidak relevan.

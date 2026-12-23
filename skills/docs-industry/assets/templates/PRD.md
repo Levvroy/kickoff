@@ -12,6 +12,9 @@ Versi: 0.1 | Tanggal: YYYY-MM-DD | Pemilik: [klien] | Status: draft
 | Persona/peran | Kebutuhan utama (JTBD) |
 | --- | --- |
 
+| Pihak terkait | Kepentingan | Berwenang menyetujui |
+| --- | --- | --- |
+
 ## 4. Requirement fungsional
 | ID | Requirement (EARS) | Prioritas (MoSCoW) | Acceptance criteria |
 | --- | --- | --- | --- |

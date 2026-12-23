@@ -18,4 +18,7 @@ Aturan:
 - Untuk pemilihan pola arsitektur, sebutkan trade-off dan atribut kualitas yang bertentangan.
 - Isi dokumen harus lengkap. Jangan menetapkan target jumlah kata, halaman, atau item. Tulis setiap poin dengan padat, tetapi jangan memendekkan dokumen dengan menghilangkan poin: pembaca memakainya sebagai catatan utuh dan tidak membaca ulang sumbernya.
 - Untuk aplikasi mobile/desktop, bahas juga penyimpanan lokal, perilaku offline dan sinkronisasi, izin OS, siklus hidup aplikasi, serta cara pembaruan dan migrasi data.
+- Tandai batas kepercayaan, tempat data pribadi disimpan, dan titik pemeriksaan hak akses. Ancaman rinci ditulis di `docs/security.md`, cukup dirujuk.
+- Proyek `mode: existing`: mulai dari `docs/current-state.md` dan pertahankan pola yang ada, kecuali ADR memutuskan lain.
+- Sesuaikan kerumitan dengan skala yang tertulis di NFR. Jangan menambah layanan, antrean, atau cache tanpa kebutuhan terukur.
 - Tulis draf ke file yang diminta, lalu kembalikan ringkasan singkat: file yang ditulis, keputusan desain utama, asumsi, pertanyaan untuk klien. Hanya ringkasan ini yang singkat, bukan dokumennya.

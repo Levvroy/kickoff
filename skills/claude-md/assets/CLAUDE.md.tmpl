@@ -2,7 +2,7 @@
 <!-- Dibuat oleh plugin kickoff. Komentar HTML seperti ini tidak masuk konteks Claude. -->
 
 {{RINGKASAN_3_BARIS}}
-Alur dokumen: {{rpl|industry}}. Bahasa dokumen: {{BAHASA}}. Status fase: lihat `.project/state.md`.
+Profil: {{profil}}. Alur dokumen: {{rpl|industry}}. Bahasa dokumen: {{BAHASA}}. Status fase: lihat `.project/state.md`.
 
 ## Perintah
 <!-- Hanya perintah yang sudah dijalankan dan terbukti berhasil. -->
@@ -15,7 +15,7 @@ Alur dokumen: {{rpl|industry}}. Bahasa dokumen: {{BAHASA}}. Status fase: lihat `
 
 ## Struktur
 - `{{src/...}}`: {{peran}}
-- `docs/`: dokumen proyek ({{daftar inti}}). Registry ID: `docs/00-id-registry.md`
+- `docs/`: dokumen proyek ({{daftar inti}}). Registry ID (rpl): `docs/00-id-registry.md`. Istilah: `docs/glossary.md`. Skenario dan mode demo: `docs/scenarios.md`
 - `.project/`: state, handoff, log wawancara, asumsi, sumber
 
 ## Konvensi yang berbeda dari default
@@ -30,4 +30,6 @@ Alur dokumen: {{rpl|industry}}. Bahasa dokumen: {{BAHASA}}. Status fase: lihat `
 - Satu sesi = satu task. Mulai sesi dengan membaca `.project/state.md` dan `.project/handoff.md`, akhiri dengan `/kickoff:handoff`, lalu buka sesi baru.
 - Jangan menulis versi library, perintah instalasi, atau nama API dari ingatan. Verifikasi dulu (Context7/dokumentasi resmi) dan catat di `.project/sources.md`.
 - Jika ragu tentang kebutuhan, tanya user. Jangan menambah fitur di luar requirement.
+- Kebijakan alat AI: {{ai_policy}} <!-- hapus jika tidak ada -->
+- Koreksi yang berulang dijadikan test, lint, atau rule lewat `/kickoff:learn`.
 - Rahasia hanya di `.env` (diabaikan git). Contoh variabel di `.env.example`.

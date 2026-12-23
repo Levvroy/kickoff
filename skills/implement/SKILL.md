@@ -16,17 +16,21 @@ argument-hint: "[ID task, misalnya T-03 atau UC02]"
 - Tulis rencana singkat: task, kriteria selesai, daftar file yang akan diubah, dan pendekatannya. Perubahan kecil langsung dikerjakan setelah rencana ditulis. Untuk perubahan yang lebih besar, minta persetujuan rencana **satu kali**, lalu kerjakan sampai selesai tanpa konfirmasi per langkah.
 - Setelah rencana disetujui, efek samping kecil cukup dilaporkan di akhir. Berhenti dan tanya user hanya jika: requirement ambigu atau saling bertentangan, desain tidak bisa diikuti, perlu keputusan yang mahal diubah (stack, skema data, layanan berbayar), atau tindakannya menghapus data atau mengirim sesuatu ke luar mesin ini.
 - Library baru: verifikasi versi dan API lewat skill `research` sebelum menambahkannya.
+- Perbaikan bug dimulai dari test yang gagal karena bug itu.
+- Task pertama juga menyiapkan mode demo dengan data buatan sesuai `docs/scenarios.md`, supaya kondisi kosong, gagal, dan offline bisa dicoba tanpa akun atau layanan asli. Task berikutnya menambahkan kondisi yang relevan.
+- Permintaan di luar requirement task: untuk profil dengan `changes.md`, catat sebagai `CR-xx` lewat skill `client` sebelum mengerjakannya.
 - Tulis test untuk logika inti, lalu jalankan test. Jangan mengklaim selesai sebelum test benar-benar lulus.
 - Aplikasi mobile/desktop: task pertama harus menghasilkan build `uji` yang bisa dipasang (skill `release`). Task yang menyentuh UI, izin, atau penyimpanan dicoba di emulator, perangkat, atau aplikasi desktopnya, bukan hanya lewat unit test. Jika tidak bisa dicoba, tulis bahwa itu belum diuji.
 - Tambahkan komentar `trace: UCxx, KFxx, Cxx` di unit yang relevan.
-- UI: implementasikan dari token/komponen Figma yang sudah diekspor. Setelah selesai, lakukan parity check (skill `figma-design`, `references/parity.md`).
+- UI: implementasikan dari token dan komponen sesuai `ui_source`. Setelah selesai, jalankan skill `ui-review`. Jika `ui_source: figma`, lakukan juga parity check (skill `figma-design`, `references/parity.md`).
 - Jika ternyata desain tidak bisa diikuti, jangan diam-diam menyimpang. Catat di DPPL B.1 (rpl) atau tech-plan (industry) dan beri tahu user.
 
 ## Selesai
-1. Jalankan test dan lint. Tampilkan hasilnya.
+1. Jalankan test, lint, dan `node "${CLAUDE_PLUGIN_ROOT}/scripts/check-secrets.mjs" --changed`. Tampilkan hasilnya. Task yang menyentuh login, hak akses, pembayaran, unggahan, atau data pribadi juga diperiksa dengan skill `security` mode `periksa`.
 2. Update status task (`tasks.md` atau tabel di 09-Implementasi) dan `state.md`.
-3. Usulkan pesan commit: `<tipe>(<scope>): <deskripsi> [KFxx]`.
-4. Jalankan `/kickoff:handoff`, lalu tampilkan pengingat sesi baru untuk task berikutnya.
+3. Jika profil atau `ai_policy` mewajibkannya, perbarui `docs/AI-Usage.md` sesuai yang benar-benar terjadi.
+4. Usulkan pesan commit: `<tipe>(<scope>): <deskripsi> [KFxx]`. Koreksi user yang berulang di task ini dibawa ke skill `learn`.
+5. Jalankan `/kickoff:handoff`, lalu tampilkan pengingat sesi baru untuk task berikutnya.
 
 ## Khusus alur rpl (Tugas 9)
 Patuhi `docs-rpl/assets/templates/09-Implementasi.md`: kode di `src/`, `src/README.md` dengan isi minimal A.5, `.env.example`, tanpa rahasia di repo publik, release dengan tag `v9.x`. Isi tabel B.5 (traceability kelas ke implementasi) memakai `/kickoff:trace`.

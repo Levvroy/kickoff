@@ -1,11 +1,11 @@
 ---
 name: docs-industry
-description: Menyusun dokumen alur industri yang ringan (PRD, ADR, tech plan, tasks) untuk proyek pribadi, klien, atau startup. Gunakan saat state flow = industry atau klien meminta PRD/spec/plan.
+description: Menyusun dokumen alur industri (PRD, ADR, tech plan, tasks, skenario, kamus istilah, runbook) untuk produk sendiri, klien, atau korporat. Gunakan saat state flow = industry atau klien meminta PRD/spec/plan.
 ---
 
 # Dokumen alur industri
 
-Template di `assets/templates/`. Hasil disimpan di `docs/`.
+Ambil template dengan `node "${CLAUDE_PLUGIN_ROOT}/scripts/config.mjs" path templates/<nama>`, supaya versi buatan user atau klien ikut terpakai. Hasil disimpan di `docs/`.
 
 | Dokumen | Fase | Isi inti |
 | --- | --- | --- |
@@ -13,6 +13,10 @@ Template di `assets/templates/`. Hasil disimpan di `docs/`.
 | `docs/adr/ADR-xxx-*.md` | 3 | keputusan stack dan arsitektur, minimal 2 opsi + sumber |
 | `docs/tech-plan.md` | 4-5 | arsitektur, model data, API, struktur folder, strategi test, risiko |
 | `docs/tasks.md` | 5c | task kecil berurutan, tiap task merujuk ID requirement dan punya kriteria selesai |
+| `docs/glossary.md` | 2 | istilah bisnis, nama di kode, teks di layar |
+| `docs/scenarios.md` | 4 | mode demo, kondisi `SCN-xx`, dan target langkah perjalanan pengguna |
+| `docs/runbook.md` | 8 | profil korporat, atau jika orang lain yang mengoperasikan |
+| `docs/AI-Usage.md` | 7-8 | jika diwajibkan klien atau kampus |
 
 ## Aturan
 - Isi dokumen harus lengkap: tulis setiap poin dengan padat, tetapi jangan menghilangkan poin supaya lebih pendek, karena pembaca tidak membaca ulang sumbernya. Yang singkat cukup ringkasan di chat.

@@ -14,5 +14,9 @@ Periksa sesuai kriteria fase yang diberikan, ditambah:
 - Versi library, harga, atau API tanpa [S-xx].
 - Bab template yang kosong atau masih berisi placeholder.
 - Asumsi open pada item Must.
+- Persetujuan yang diklaim tanpa siapa, tanggal, dan media. Persetujuan user yang ditulis seolah persetujuan klien.
+- Istilah yang berbeda dari `docs/glossary.md`.
+- Isi dokumen yang saling bertentangan, misalnya `security.md` dengan tech plan.
+- Dokumen klien yang memuat catatan internal, rahasia, atau `[ISI: ...]` yang tersisa.
 
 Laporan: tabel `Kriteria | Status (LOLOS/GAGAL/PERINGATAN) | Bukti (file:baris) | Saran`. Akhiri dengan keputusan: GATE LOLOS atau GATE GAGAL. Jangan meloloskan gate karena "hampir lengkap".

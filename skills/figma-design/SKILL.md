@@ -9,6 +9,13 @@ Plugin ini memakai **figma-console-mcp** (Southleft, open source) yang terhubung
 
 Eksekusi berat (membuat banyak node) didelegasikan ke subagent `designer`. Keputusan desain dan persetujuan tetap dibahas di thread utama dengan klien.
 
+## Tentukan sumber desain dulu
+Isi `ui_source` di `state.md`. Skill ini hanya dipakai penuh untuk `figma`.
+- `figma`: klien perlu mereview atau menerima file desain, atau layarnya banyak.
+- `kode`: proyek kecil. Buat 2-3 arah visual sebagai halaman yang bisa dibuka, pilih bersama user, lalu simpan token di kode. Lanjut ke skill `ui-review`.
+- `desain klien`: file Figma, brand guide, atau design system sudah ada. Pakai itu, catat kondisi yang belum dirancang, dan jangan membuat token baru tanpa alasan.
+- `tanpa UI`: lewati fase 5b.
+
 ## 0. Preflight (wajib)
 Ikuti `references/preflight.md`. Jika figma-console tidak terhubung, **berhenti dan beri tahu klien** cara menyambungkannya. Jika klien memilih lanjut tanpa Figma, buat wireframe Mermaid/ASCII di `docs/wireframes.md` sebagai fallback dan catat di state.
 
