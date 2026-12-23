@@ -5,7 +5,7 @@ description: Menyusun dokumen alur akademik RPL IF2150 ITB (Topic Brainstorming,
 
 # Dokumen alur RPL (IF2150)
 
-Template asli ada di `assets/templates/` (salinan dari spesifikasi tugas). **Ikuti struktur, judul bab, nama tabel, dan petunjuk di template apa adanya.** Jika spesifikasi tugas terbaru dari asisten berbeda, minta klien memberikan versi terbarunya dan pakai itu.
+Template asli ada di `assets/templates/` (salinan dari spesifikasi tugas). Jika ada file bernama sama di `.project/custom/templates/`, pakai yang itu. **Ikuti struktur, judul bab, nama tabel, dan petunjuk di template apa adanya.** Jika spesifikasi tugas terbaru dari asisten berbeda, minta klien memberikan versi terbarunya dan pakai itu.
 
 | No | Template | Fase | Sumber utama |
 | --- | --- | --- | --- |

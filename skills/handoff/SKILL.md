@@ -25,6 +25,9 @@ Fase/task yang dikerjakan: ...
 ## Keputusan klien di sesi ini
 - ... (rujuk entri interview-log atau ADR-xxx)
 
+## Usulan pesan commit (jika belum di-commit)
+[Salin utuh, termasuk blok `Keputusan:` dan siapa yang memilih.]
+
 ## Belum selesai / pertanyaan terbuka
 - ... (rujuk ASM-xx yang masih open)
 

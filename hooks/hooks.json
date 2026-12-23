@@ -6,6 +6,15 @@
           { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/state-summary.mjs\"" }
         ]
       }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          { "type": "command", "if": "Bash(git *)", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/guard-commit.mjs\"", "timeout": 30 },
+          { "type": "command", "if": "PowerShell(git *)", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/guard-commit.mjs\"", "timeout": 30 }
+        ]
+      }
     ]
   }
 }
