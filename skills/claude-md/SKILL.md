@@ -17,7 +17,7 @@ description: Membuat atau memperbarui CLAUDE.md dan .claude/rules/ untuk proyek 
 ## Langkah
 1. Baca `state.md`, ADR stack, tech-plan/APL+DPPL (bagian struktur), dan struktur folder aktual.
 2. Isi `assets/CLAUDE.md.tmpl`. Hapus bagian yang tidak relevan.
-3. Salin rules yang relevan dari `assets/rules/` ke `.claude/rules/`, lalu sesuaikan glob `paths`.
+3. Salin rules yang relevan dari `assets/rules/` ke `.claude/rules/`, lalu sesuaikan glob `paths` dengan struktur stack (misalnya `app/**` untuk Android, `lib/**` untuk Flutter, `src-tauri/**` untuk Tauri).
 4. Jika repo juga dipakai agent lain (Codex, Gemini CLI, Cursor), tanyakan klien apakah perlu `AGENTS.md`. Jika ya, buat `AGENTS.md` sebagai isi utama dan jadikan `CLAUDE.md` berisi `@AGENTS.md` ditambah bagian khusus Claude.
 5. Hitung baris (`wc -l`). Jika lebih dari 200, pindahkan detail ke rules.
 6. Tunjukkan diff ke klien sebelum menyimpan.

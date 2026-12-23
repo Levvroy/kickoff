@@ -6,7 +6,7 @@ description: Membuat ulang matriks traceability (requirement, use case, kelas, k
 # Traceability
 
 1. Konsistensi dokumen: `node "${CLAUDE_PLUGIN_ROOT}/scripts/check-ids.mjs" docs`
-2. Pemetaan ID ke kode: `node "${CLAUDE_PLUGIN_ROOT}/scripts/trace-matrix.mjs" src` (output tabel Markdown, simpan ke `docs/trace-code.md`).
+2. Pemetaan ID ke kode: `node "${CLAUDE_PLUGIN_ROOT}/scripts/trace-matrix.mjs" --out docs/trace-code.md`. Folder kode umum (`src`, `app`, `lib`, dan lainnya) dideteksi otomatis. Jika kode ada di tempat lain, sebutkan foldernya sebelum `--out`.
 3. Gabungkan menjadi matriks yang diminta dokumen:
    - SKPL Bab 6: ID Kelas | ID Use Case | ID KF
    - DPPL Bab 7/5: Kelas | Use Case Terkait

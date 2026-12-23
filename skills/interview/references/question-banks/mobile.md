@@ -2,7 +2,10 @@
 - Android, iOS, atau keduanya? Versi OS minimum? Perangkat kelas bawah?
 - Fitur native: kamera, GPS, push notification, biometrik, Bluetooth, sensor?
 - Harus jalan offline? Data apa yang disinkronkan, dan bagaimana menangani konflik?
-- Distribusi: Play Store/App Store, APK langsung, atau internal?
+- Distribusi: Play Store/App Store, APK langsung, atau internal? Kira-kira berapa perangkat?
+- Jika APK langsung: apakah bersedia mendaftar verifikasi developer Android? Pemasangan APK dari developer yang belum terverifikasi dibatasi di Indonesia (lihat skill `release`, `references/android.md`).
+- Bagaimana pengguna mendapat pembaruan? Siapa yang menyimpan kunci penandatanganan?
+- Ada perangkat fisik untuk pengujian, atau hanya emulator?
 - Ukuran aplikasi dan konsumsi baterai/kuota penting bagi pengguna?
 - Ada backend sendiri, BaaS, atau sepenuhnya lokal?
 - Akun pengguna dan pemulihan akun?

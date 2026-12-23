@@ -16,7 +16,10 @@ Rujukan: docs/PRD.md, docs/adr/
 | --- | --- | --- | --- | --- |
 
 ## 5. Desain UI
-Figma: [link/nama file]. Daftar layar: I-01 ... (rujuk requirement).
+Figma: [link/nama file].
+
+| Layar | Nama | Requirement |
+| --- | --- | --- |
 
 ## 6. Struktur folder
 ```
@@ -25,6 +28,11 @@ Figma: [link/nama file]. Daftar layar: I-01 ... (rujuk requirement).
 ## 7. Strategi pengujian
 [Unit, integrasi, e2e. Apa yang diuji untuk tiap requirement Must.]
 
-## 8. Risiko teknis
+## 8. Target dan distribusi
+| Target | Artefak | Versi OS minimum | Cara distribusi | Cara pembaruan | Tanda tangan |
+| --- | --- | --- | --- | --- | --- |
+| [android] | [.apk] | | | | |
+
+## 9. Risiko teknis
 | Risiko | Kemungkinan | Dampak | Mitigasi |
 | --- | --- | --- | --- |

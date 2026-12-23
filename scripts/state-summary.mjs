@@ -19,13 +19,14 @@ const lines = [
   "=== KICKOFF: STATUS PROYEK ===",
   `Proyek     : ${field("project")}`,
   `Alur       : ${field("flow")}   Bahasa dokumen: ${field("doc_language")}`,
+  `Target     : ${field("targets")}   Distribusi: ${field("distribution")}`,
   `Fase aktif : ${field("phase")}   Gate: ${field("gate_status")}`,
   `Task aktif : ${field("current_task")}`,
   `Langkah berikut: ${field("next_step")}`,
 ];
 if (hasHandoff) {
   lines.push("", "Ada .project/handoff.md dari sesi sebelumnya. BACA FILE ITU DULU sebelum mengerjakan apa pun,");
-  lines.push("lalu konfirmasi ke user apa yang akan dikerjakan di sesi ini.");
+  lines.push("lalu sebutkan apa yang akan dikerjakan di sesi ini. Tanya user hanya jika tugasnya belum jelas.");
 }
 lines.push(
   "",

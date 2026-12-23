@@ -12,6 +12,8 @@ project: -
 flow: -            # rpl | industry
 doc_language: -    # mengikuti bahasa klien
 project_type: -    # web | mobile | desktop | api | data-ai | lainnya
+targets: -         # web, android, ios, windows, macos, linux (boleh lebih dari satu)
+distribution: -    # misalnya APK langsung, Play Store, installer, portable, hosting web
 phase: 0-setup
 gate_status: open  # open | passed
 current_task: -
@@ -25,7 +27,7 @@ updated: ${today}
 | ${today} | 0-setup | mulai | dibuat oleh /kickoff |
 
 ## Penghitung ID (nomor terakhir yang dipakai)
-US: 0 | R: 0 | KF: 0 | KNF: 0 | A: 0 | UC: 0 | C: 0 | I: 0 | ASM: 0 | S: 0 | ADR: 0
+US: 0 | R: 0 | KF: 0 | KNF: 0 | A: 0 | UC: 0 | C: 0 | I: 0 | ASM: 0 | S: 0 | ADR: 0 | REQ: 0 | NFR: 0 | T: 0
 `,
   "interview-log.md": `# Log Wawancara\nFormat: **[YYYY-MM-DD] Q:** pertanyaan / **A:** jawaban klien (kutip apa adanya) / **Catatan:** inferensi agen diberi label [INFERENSI].\n`,
   "assumptions.md": `# Asumsi & Risiko\n| ID | Asumsi / Risiko | Sumber | Dampak jika salah | Status | Cara verifikasi |\n| --- | --- | --- | --- | --- | --- |\n`,

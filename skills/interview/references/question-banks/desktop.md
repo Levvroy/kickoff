@@ -6,3 +6,6 @@
 - Harus jalan tanpa internet?
 - Spesifikasi mesin pengguna terendah?
 - Hak admin tersedia saat instalasi?
+- Siapa yang mengunduh aplikasinya: publik, internal, atau dosen/asisten? Apakah peringatan SmartScreen bisa diterima, atau perlu tanda tangan digital (ada biaya)?
+- Apakah data harus tetap ada setelah pembaruan atau uninstall?
+- Butuh berjalan di latar belakang, system tray, atau otomatis saat Windows dinyalakan?

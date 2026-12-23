@@ -17,7 +17,7 @@ Kumpulkan sebelum membuat apa pun:
 - Daftar UCxx/REQ dan layar yang dibutuhkan, beri ID `I-xx`.
 - Brand: warna, logo, font. Jika tidak ada, tawarkan 2-3 arah visual lewat AskUserQuestion. Jangan memilih sendiri.
 - KNF aksesibilitas/ergonomi (kontras, ukuran target sentuh, mode gelap).
-- Platform: web (breakpoint), mobile (ukuran frame), desktop.
+- Platform sesuai `targets`: web (breakpoint), Android (ukuran frame, tombol kembali, area sentuh, keyboard layar), Windows (ukuran jendela minimum, resize, navigasi keyboard, skala layar 125-150%). Jika targetnya lebih dari satu, buat frame untuk setiap target yang tata letaknya berbeda.
 
 ## 2. Urutan kerja
 1. **FigJam: user flow dan sitemap.** Satu section per aktor/alur, satu shape per layar `I-xx`, connector berlabel aksi. Detail di `references/figjam.md`. Review dengan klien.

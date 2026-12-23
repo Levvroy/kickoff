@@ -1,8 +1,8 @@
 # kickoff
 
-Plugin Claude Code untuk memulai proyek perangkat lunak dengan urutan kerja yang biasa dipakai engineer: wawancara kebutuhan, riset teknologi, dokumentasi, desain antarmuka di Figma, penyusunan `CLAUDE.md`, lalu implementasi per task.
+Plugin Claude Code untuk memulai proyek perangkat lunak (web, aplikasi Android `.apk`, aplikasi Windows `.exe`, API, dan lainnya) dengan urutan kerja yang biasa dipakai engineer: wawancara kebutuhan, riset teknologi, dokumentasi, desain antarmuka di Figma, penyusunan `CLAUDE.md`, lalu implementasi per task.
 
-Versi 0.1.0. Lisensi MIT.
+Versi 0.2.0. Lisensi MIT.
 
 ## Latar belakang
 
@@ -20,7 +20,7 @@ flowchart LR
   D --> E["5 Arsitektur dan desain Figma"]
   E --> F["6 CLAUDE.md"]
   F --> G["7 Implementasi per task"]
-  G --> H["8 Verifikasi"]
+  G --> H["8 Verifikasi dan rilis"]
 ```
 
 Di Fase 0 klien memilih salah satu dari dua alur dokumen:
@@ -42,7 +42,18 @@ Rekomendasi teknologi tidak boleh berasal dari ingatan. Versi library, perintah 
 
 Desain antarmuka dibuat langsung di Figma oleh agent melalui [figma-console-mcp](https://github.com/southleft/figma-console-mcp). Urutannya: user flow di FigJam, design token di Variables (mode Light dan Dark), component set dengan variant, wireframe, lalu screen. Setiap frame diberi ID layar dan ID requirement supaya bisa ditelusuri. Setelah UI diimplementasikan, agent membandingkan screenshot Figma dengan hasil render aplikasi.
 
-Traceability dijaga oleh dua script. `check-ids.mjs` mencari ID yang dirujuk di dokumen tetapi tidak terdaftar di registry. `trace-matrix.mjs` membaca komentar `trace: UC03, KF05, C04` di kode dan menyusunnya menjadi tabel Markdown, yang bisa langsung dipakai untuk tabel B.5 laporan Implementasi IF2150.
+Traceability dijaga oleh dua script. `check-ids.mjs` mencari ID yang dirujuk di dokumen tetapi tidak terdaftar. Di alur `rpl` definisinya dibaca dari registry, di alur `industry` dari PRD, tech plan, dan tasks. `trace-matrix.mjs` membaca komentar `trace: UC03, KF05, C04` di kode dan menyusunnya menjadi tabel Markdown, yang bisa langsung dipakai untuk tabel B.5 laporan Implementasi IF2150.
+
+## Aplikasi Android dan Windows
+
+Di Fase 0 klien memilih satu atau beberapa target (`web`, `android`, `windows`, dan lainnya). Pilihan itu tersimpan di `targets` pada `.project/state.md` dan memengaruhi fase berikutnya:
+
+- Wawancara membahas cara distribusi, pembaruan, dan penandatanganan sejak awal.
+- ADR stack membandingkan opsi untuk semua target, misalnya Flutter, Kotlin, Tauri, Electron, atau .NET.
+- Task pertama menghasilkan build yang bisa dipasang, supaya masalah SDK dan pengemasan cepat terlihat.
+- `/kickoff:release` memandu build, tanda tangan, dan pemeriksaan artefak. Panduan bawaan tersedia untuk Android dan Windows. Target iOS, macOS, dan Linux masih perlu riset per proyek.
+
+Untuk memeriksa toolchain, jalankan `node scripts/check-env.mjs android windows` dari folder plugin. Script ini tidak memasang apa pun.
 
 ## Satu sesi untuk satu fase
 
@@ -134,7 +145,8 @@ Di sesi berikutnya, status proyek muncul otomatis. Untuk melanjutkan:
 | `/kickoff:figma-design` | FigJam flow, token, komponen, screen, dan parity check. |
 | `/kickoff:claude-md` | Membuat atau memperbarui `CLAUDE.md` dan `.claude/rules/`. |
 | `/kickoff:implement [T-xx \| UCxx]` | Mengerjakan satu task. |
-| `/kickoff:gate` | Memeriksa kriteria fase melalui subagent reviewer. |
+| `/kickoff:release [android \| windows \| web] [uji \| rilis]` | Mem-build, mengemas, dan memeriksa APK, EXE, atau installer. |
+| `/kickoff:gate` | Memeriksa kriteria fase. Fase 0, 6, dan 7 diperiksa langsung, fase lain melalui subagent reviewer. |
 | `/kickoff:trace` | Menyusun ulang matriks traceability. |
 | `/kickoff:handoff [selesai \| sebagian]` | Menulis catatan serah terima dan mengingatkan pengguna untuk membuka sesi baru. |
 
@@ -152,7 +164,7 @@ Semua skill dari plugin memakai namespace `kickoff:`. Hanya `kickoff:kickoff` ya
 | 5 Desain | APL, Figma, DPPL | Tech plan, Figma, tasks | Setiap skenario punya sequence diagram, desain disetujui klien |
 | 6 CLAUDE.md | Ya | Ya | Maksimal 200 baris, semua perintah sudah diuji |
 | 7 Implementasi | `src/` dan laporan Tugas 9 | Kode dan tasks | Test lulus, trace tag ada |
-| 8 Verifikasi | Traceability B.5, profiling | Review akhir | Semua use case Must terimplementasi atau tercatat alasannya |
+| 8 Verifikasi dan rilis | Traceability B.5, profiling | Review akhir | Semua use case Must terimplementasi atau tercatat alasannya, artefak aplikasi sudah diuji |
 
 ## File yang dibuat di proyek
 
@@ -164,7 +176,8 @@ Semua skill dari plugin memakai namespace `kickoff:`. Hanya `kickoff:kickoff` ya
   assumptions.md      asumsi dan risiko (ASM-xx)
   sources.md          sumber riset (S-xx)
 docs/
-  00-id-registry.md   daftar seluruh ID proyek
+  00-id-registry.md   daftar seluruh ID proyek (alur rpl)
+  release.md          catatan build, SHA-256, dan hasil pemeriksaan artefak
   KXX_GYY_*.md        dokumen alur rpl, atau PRD.md, tech-plan.md, tasks.md untuk alur industry
   adr/                ADR-001-*.md dan seterusnya
   assets/             diagram dan screenshot UI
@@ -185,6 +198,7 @@ skills/
   figma-design/       preflight, FigJam, token, komponen, parity
   claude-md/          template CLAUDE.md dan rules
   implement/
+  release/            build dan rilis Android dan Windows
   gate/
   trace/
   handoff/
@@ -194,7 +208,7 @@ agents/
   designer.md         eksekusi di Figma lewat figma-console (sonnet)
   reviewer.md         pemeriksa read-only untuk gate (sonnet)
 hooks/hooks.json      SessionStart, menampilkan ringkasan status
-scripts/              state-summary, init-project, check-ids, trace-matrix
+scripts/              state-summary, init-project, check-ids, trace-matrix, check-env
 ```
 
 ## Kustomisasi
@@ -213,7 +227,8 @@ Untuk menambah tipe proyek, buat file baru di `skills/interview/references/quest
 | Designer melaporkan Figma tidak terhubung | Desktop Bridge belum berjalan, atau yang dibuka adalah Figma versi browser | Buka Figma Desktop dan jalankan plugin Desktop Bridge |
 | Nama tool Figma tidak ditemukan | Versi figma-console berbeda | Pin versi di konfigurasi MCP; skill menyesuaikan dengan tool yang tersedia |
 | Skill tidak terpanggil otomatis | Deskripsi skill tidak cocok dengan permintaan | Panggil manual dengan `/kickoff:<nama>` |
-| `check-ids` melaporkan error padahal ID dipakai | ID belum ada di `docs/00-id-registry.md` | Daftarkan ID di kolom pertama tabel registry |
+| `check-ids` melaporkan error padahal ID dipakai | ID belum didefinisikan | Alur `rpl`: daftarkan di kolom pertama tabel registry. Alur `industry`: definisikan di tabel PRD/tech plan atau judul task |
+| Perubahan plugin tidak terasa di Claude Code | Yang aktif masih salinan terpasang di cache | Perbarui plugin lewat `/plugin`, atau uji dengan `claude --plugin-dir ./kickoff` |
 
 ## Batasan
 

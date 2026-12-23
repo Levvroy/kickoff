@@ -20,7 +20,7 @@ Template asli ada di `assets/templates/` (salinan dari spesifikasi tugas). **Iku
 
 ## Cara kerja per dokumen
 1. Salin template ke `docs/KXX_GYY_<Nama>.md` (ganti KXX/GYY dengan kelas dan kelompok dari state). Isi identitas dari state.
-2. Isi bab demi bab. Bagian yang bisa disalin dari dokumen sebelumnya disalin dari **versi final**, bukan ditulis ulang.
+2. Isi bab demi bab. Bagian yang bisa disalin dari dokumen sebelumnya disalin dari **versi final**, bukan ditulis ulang. Isi dokumen harus lengkap: tulis setiap poin dengan padat, tetapi jangan menghilangkan poin supaya lebih pendek, karena pembaca tidak membaca ulang sumbernya. Yang singkat cukup ringkasan di chat. Saat merujuk dokumen lama, cari ID atau judul babnya lalu baca bagian itu saja.
 3. Hapus blok "Petunjuk pengerjaan" hanya jika klien setuju.
 4. Setiap ID baru didaftarkan dulu di `docs/00-id-registry.md` (format di `references/id-scheme.md`), baru dipakai di dokumen.
 5. Diagram: ikuti `references/uml-mermaid.md`. Untuk dokumen besar (DPPL), delegasikan draf diagram dan tabel kelas ke subagent `architect`, lalu review sendiri.

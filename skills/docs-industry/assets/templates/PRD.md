@@ -26,6 +26,7 @@ Versi: 0.1 | Tanggal: YYYY-MM-DD | Pemilik: [klien] | Status: draft
 
 ## 7. Batasan dan asumsi
 - Batasan:
+- Target platform dan distribusi:
 - Asumsi: (rujuk ASM-xx)
 
 ## 8. Pertanyaan terbuka

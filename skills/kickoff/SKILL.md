@@ -29,7 +29,7 @@ Argumen user: $ARGUMENTS
    - **Alur dokumen**:
      - `rpl`: alur akademik IF2150 (Topic Brainstorming, Requirement Gathering, Use Case, Class Diagram, SKPL, APL, DPPL, Implementasi). Pilih jika ini tugas kuliah atau klien butuh dokumentasi formal dan traceability penuh.
      - `industry`: PRD, ADR, tech plan, tasks. Lebih ringan, untuk proyek pribadi/klien/startup.
-   - Tipe proyek (web, mobile, desktop, api, data-ai, lainnya).
+   - Tipe proyek (web, mobile, desktop, api, data-ai, lainnya) dan target keluarannya (`targets`: web, android, ios, windows, macos, linux; boleh lebih dari satu). Jika klien menyebut "APK" berarti `android`, "EXE" berarti `windows`.
    - Untuk `rpl`: kelas, nomor kelompok, nama asisten, anggota (NIM dan nama), dan **deadline milestone** yang sedang dikerjakan.
 3. Isi `state.md`, lalu lanjut ke Fase 1 di sesi yang sama (Fase 0 dan 1 boleh satu sesi).
 
@@ -45,12 +45,12 @@ Argumen user: $ARGUMENTS
 | 5c Desain rinci | `docs-rpl` | 07/08-DPPL | tasks.md |
 | 6 CLAUDE.md | `claude-md` | CLAUDE.md + .claude/rules | sama |
 | 7 Implementasi | `implement` | src/, 09-Implementasi | kode + tasks.md tercentang |
-| 8 Verifikasi | `gate`, `trace` | traceability, profiling | review akhir |
+| 8 Verifikasi & rilis | `gate`, `trace`, `release` | traceability, profiling, artefak rilis | review akhir, artefak rilis |
 
 Fase boleh dilewati hanya jika klien memintanya secara eksplisit. Catat alasannya di riwayat fase.
 
 ## Cara menjalankan fase
-1. Baca `state.md` (dan `handoff.md` jika ada). Konfirmasi ke klien fase mana yang akan dikerjakan sesi ini.
+1. Baca `state.md` (dan `handoff.md` jika ada). Sebutkan fase yang akan dikerjakan sesi ini, lalu mulai. Tanya klien hanya jika fasenya tidak jelas atau permintaannya berbeda dari `next_step`. Persetujuan klien di gate tetap wajib.
 2. Muat skill fase terkait dan ikuti instruksinya.
 3. Setelah selesai, jalankan `/kickoff:gate`. Jika gagal, perbaiki atau tanyakan ke klien.
 4. Jika gate lolos: update `state.md` (phase, gate_status, next_step, riwayat), lalu jalankan `/kickoff:handoff`.
